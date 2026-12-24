@@ -44,3 +44,9 @@
 .batteryOverview div+div{border-top:1px solid var(--line)}
 .batteryOverview dd{margin:0;color:var(--primary);font-weight:650;font-variant-numeric:tabular-nums}
 .speechDef .batteryNote{font-size:.92rem;color:var(--sub)}
+
+.speechMath{background:var(--hover);padding:1px 12px;border-radius:12px;margin:12px 0 3px}
+.speechMath button{padding:10px 0;display:block;width:100%;text-align:left;color:var(--speak)}
+.speechMath button+button{border-top:1px solid var(--line)}
+.speechMath span{display:block;color:var(--sub);font-size:.88rem;margin-bottom:3px}
+.speechMath b{font-size:1rem;font-variant-numeric:tabular-nums;display:block;line-height:1.55}
