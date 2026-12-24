@@ -199,7 +199,7 @@ $('#query').addEventListener('keydown',e=>{
 });
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find()}
- if($('#definition').open||$('#aid').open||f.open||e.target.matches('input,select,textarea'))return;
+ if($('#sensor').open||$('#definition').open||$('#aid').open||f.open||e.target.matches('input,select,textarea'))return;
  let n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
  if(v.open&&n&&viewMode!=='fig'&&viewPage+n>=1&&viewPage+n<=(viewMode==='slides'?11:50))viewer(viewMode+'/'+(viewPage+n));
  else if(!v.open&&n&&['qa','slide','scheme','page'].includes(section)){const b=$$('.pager [data-go]')[n===1?1:0];if(b&&!b.disabled)b.click()}
@@ -208,7 +208,7 @@ function showCost(i){
  const el=$('#cost'+i);if(!el)return;
  el.firstElementChild.open=true;el.scrollIntoView({block:'start'});
 }
-function closeModals(){if($("#aid").open)$("#aid").close();if($("#definition").open)$("#definition").close();if(f.open)f.close();if(v.open)v.close()}
+function closeModals(){if($('#sensor').open)$('#sensor').close();if($("#aid").open)$("#aid").close();if($("#definition").open)$("#definition").close();if(f.open)f.close();if(v.open)v.close()}
 function roomSelect(i){
  const r=rooms[i];if(!r)return;
  path='room/'+r.id;history.pushState(null,'','#'+path);section='room';arg=r.id;

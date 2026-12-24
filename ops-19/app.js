@@ -49,7 +49,7 @@ const pdfbtn=(t,n,f='course')=>`<a class="btn" target="_blank" rel="noopener" hr
 const ref=(p,t,scope="")=>`<button class="ev" data-focus="${targetKey(p,t,scope)}" data-photo="course/${p}" title="${esc(pnames[p-1])}">${ico('file',15)}${t?t+' · ':''}с. ${p}</button>`;
 const refs=(ps,scope="")=>`<div class="refs">${ps.map(p=>Array.isArray(p)?ref(p[0],p[1],scope):ref(p,"",scope)).join('')}</div>`;
 const fold=(a,b,op=false)=>`<details class="fold"${op?' open':''}><summary><span>${a}</span>${ico('down',18,'chev')}</summary><div class="inside">${b}</div></details>`;
-const photo=(type,i,alt)=>`<button data-photo="${type}/${i}" class="photo" aria-label="Увеличить. ${esc(alt)}"><img src="assets/${type}${i}.webp?v=7" alt="${esc(alt)}"><span class="zoomIco">${ico('zoom',19)}</span></button>`;
+const photo=(type,i,alt)=>interactivePhoto(type,i,`<button data-photo="${type}/${i}" class="photo" aria-label="Увеличить. ${esc(alt)}"><img src="assets/${type}${i}.webp?v=7" alt="${esc(alt)}"><span class="zoomIco">${ico('zoom',19)}</span></button>`);
 const panelhd=(t,l='',more='')=>`<div class="panelHd"><h2>${t}</h2>${l?`<a class="act" href="#${l}">${more}${chev}</a>`:''}</div>`;
 const tile=(path,i,color,title,text)=>`<a class="tile" href="#${path}">${pict(i,color)}<h3>${title}</h3><p>${text}</p>${chev}</a>`;
 const note=(title,t,c='')=>`<div class="note ${c}"><strong>${title}</strong>${t}</div>`;
@@ -128,5 +128,5 @@ function system(i){
 function schemeItem(i){
  const s=data.schemes[i];return `<a class="item" href="#scheme/${i}"><span class="num">${s.letter}</span><span class="t">${s.title}<small>Приложение ${s.letter} · с. ${s.page}</small></span>${chev}</a>`
 }
-function schemes(){return head('Шесть схем проекта','Три плана размещения и три схемы питания. На каждой странице есть разбор обозначений и пример ответа.')+`<div class="grid2">${data.schemes.map((s,i)=>`<a class="thumb" href="#scheme/${i}"><img src="assets/fig${s.page}.webp?v=7" loading="lazy" alt=""><div class="txt"><small>Приложение ${s.letter} · с. ${s.page}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`}
+function schemes(){return head('Шесть схем проекта','Откройте схему и нажмите на датчик, дверь или блок питания. В карточке видно, как он работает и почему выбран для этого места.')+`<div class="grid2">${data.schemes.map((s,i)=>`<a class="thumb" href="#scheme/${i}"><img src="assets/fig${s.page}.webp?v=7" loading="lazy" alt=""><div class="txt"><small>Приложение ${s.letter} · с. ${s.page}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`}
 function scheme(i){return schemePage(i)}
