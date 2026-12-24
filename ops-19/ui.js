@@ -79,6 +79,7 @@ add('Какие страницы изменились?', 'С. 1, 5, 6, 7 и 41. 
 add('Скачать материалы к защите','Курсовая, слайды, речь, ответы, пять листов для печати и памятка для телефона.','скачать документы файлы pdf пдф ворд word docx pptx презентация power point распечатать для телефона','files','Файлы','download');
 add('Речь по слайдам','Текст выступления, секундомер и регулируемый размер шрифта.','таймер секундомер выступление репетиция текст слайдов говорить','talk','Речь','mic');
 add('Тренировка ответов','Проверьте себя по 48 вопросам. Отмеченные вопросы можно пройти ещё раз.','проверка себя тест экзамен тренажер выучить карточки','practice','Вопросы','training');
+registerDevices();
 makeSearchIndex(index);
 function findHits(q,limit=55){
  const str=q.toLowerCase().replace(/ё/g,'е').trim();
@@ -118,7 +119,7 @@ function findHits(q,limit=55){
   [/нагруз.*(?:акб|батар|аккум)/,['qa/41','power/1','power/0']],
   [/автономн.*источник/,['qa/42','power/0','sys/5']]
  ].find(([re])=>re.test(str))?.[1]||[];
- return [...new Set([...directTerms(q).map(n=>index.find(r=>r.path==="term/"+n)).filter(Boolean),...preferred.map(p=>index.find(r=>r.path===p)).filter(Boolean),...smartSearch(q,limit)])].slice(0,limit)
+ return [...new Set([...directTerms(q).map(n=>index.find(r=>r.path==="term/"+n)).filter(Boolean),...deviceMatches(str).map(p=>index.find(r=>r.path===p)).filter(Boolean),...preferred.map(p=>index.find(r=>r.path===p)).filter(Boolean),...smartSearch(q,limit)])].slice(0,limit)
 }
 function result(r,k=''){
  if(r.path.startsWith('term/'))return termRow(+r.path.split('/')[1]);
@@ -181,7 +182,7 @@ function searchItems(){
  let items=q?findHits(q,55):['qa/41','qa/42','qa/46','qa/47','room/Ц4','budget'].map(p=>index.find(r=>r.path===p));
  const recent=get('recent',[]).map(p=>index.find(r=>r.path===p)).filter(x=>x);
  if(!q)items=items.filter(x=>!recent.includes(x));
- $('#results').innerHTML=(!q?`<div class="suggestions">${['Д1','Ц2','Орион','СКУД','Питание','Смета','Речь 8','Стр. 35'].map(x=>`<button class="chip" data-suggest="${x}">${x}</button>`).join('')}</div>`:'')+(!q&&recent.length?'<div class="overline">Недавно открывали</div>'+recent.map(x=>result(x)).join(''):'')+`<div class="overline">${!q?'Быстрый доступ':'Результаты поиска'}</div>`+(items.length?items.map((x,j)=>result(x,q&&j===0&&/^(qa|term)\//.test(x.path)?'priority':'')).join(''):empty('Ничего не найдено','Попробуйте «нагрузка на батарею», «слайд 8», «Ц4» или «с. 31».'));
+ $('#results').innerHTML=(!q?`<div class="suggestions">${['Д1','Ц2','Орион','СКУД','Фотон-9','4,7 кОм','Питание','Смета','Речь 8'].map(x=>`<button class="chip" data-suggest="${x}">${x}</button>`).join('')}</div>`:'')+(!q&&recent.length?'<div class="overline">Недавно открывали</div>'+recent.map(x=>result(x)).join(''):'')+`<div class="overline">${!q?'Быстрый доступ':'Результаты поиска'}</div>`+(items.length?items.map((x,j)=>result(x,q&&j===0&&/^(qa|term)\//.test(x.path)?'priority':'')).join(''):empty('Ничего не найдено','Попробуйте «нагрузка на батарею», «слайд 8», «Ц4» или «с. 31».'));
  $('#results').scrollTop=0;pick=-1;
 }
 function find(){if(v.open)v.close();if(!f.open)f.showModal();$('#query').value='';searchItems();$('#query').focus()}
@@ -198,7 +199,7 @@ $('#query').addEventListener('keydown',e=>{
 });
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find()}
- if($('#definition').open||f.open||e.target.matches('input,select,textarea'))return;
+ if($('#definition').open||$('#aid').open||f.open||e.target.matches('input,select,textarea'))return;
  let n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
  if(v.open&&n&&viewMode!=='fig'&&viewPage+n>=1&&viewPage+n<=(viewMode==='slides'?11:50))viewer(viewMode+'/'+(viewPage+n));
  else if(!v.open&&n&&['qa','slide','scheme','page'].includes(section)){const b=$$('.pager [data-go]')[n===1?1:0];if(b&&!b.disabled)b.click()}
@@ -207,7 +208,7 @@ function showCost(i){
  const el=$('#cost'+i);if(!el)return;
  el.firstElementChild.open=true;el.scrollIntoView({block:'start'});
 }
-function closeModals(){if($("#definition").open)$("#definition").close();if(f.open)f.close();if(v.open)v.close()}
+function closeModals(){if($("#aid").open)$("#aid").close();if($("#definition").open)$("#definition").close();if(f.open)f.close();if(v.open)v.close()}
 function roomSelect(i){
  const r=rooms[i];if(!r)return;
  path='room/'+r.id;history.pushState(null,'','#'+path);section='room';arg=r.id;
@@ -258,7 +259,7 @@ function render(){
  if(!Object.hasOwn(pages,section))section='home';
  shell();$('#main').innerHTML=pages[section]();
  document.title=($('#main h1')?.textContent||'Защита курсовой')+' · Вариант 19';
- updateCalc();collection();inlineGlossary($("#main"));if(section==='talk')clockControls();window.scrollTo(0,0);
+ updateCalc();collection();inlineGlossary($("#main"));if(section==='talk')clockControls();window.scrollTo(0,0);locateDevice();
  if(section==='budget'&&valid(0,5))showCost(n);
  if(section==='room'&&innerWidth<=1050)$('#roomcard').scrollIntoView({block:'start'});
  if(['questions','terms'].includes(section))$('.chips .sel')?.scrollIntoView({block:'nearest',inline:'nearest'});

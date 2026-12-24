@@ -1,0 +1,61 @@
+
+.diagram .mapIntro{padding-top:10px}
+.diagram .mapIntro p{font-size:.96rem;line-height:1.55;margin-bottom:12px}
+.deviceNav,.aidNav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.deviceNav .chip{font-size:.87rem;font-weight:600;min-height:36px;padding:8px 11px;color:var(--primary)}
+.devices>p.small{margin:5px 0 0}
+.deviceCard{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:20px 0;scroll-margin-top:calc(var(--top) + 10px)}
+.deviceCard+.deviceCard{border-top:1px solid var(--line)}
+.deviceCard:last-child{padding-bottom:0}
+.deviceCard h3{line-height:1.36;font-size:1.05rem}
+.deviceCard p{font-size:.97rem;color:var(--sub);line-height:1.48;margin:5px 0 0}
+.deviceCard .because{color:var(--ink);margin-top:9px}
+.because b{font-size:.79rem;letter-spacing:.01em;color:var(--mint);display:block;margin-bottom:3px}
+.deviceSign{display:flex;width:34px;height:34px;align-items:center;justify-content:center;color:var(--primary);background:var(--hint);border-radius:10px;font-weight:bold}
+.sg00,.sg02{color:#07539a;background:#e8f4ff}.sg01{color:#b75305;font-size:21px;background:#fff2db}
+.sg10{color:#c02021;background:#ffebed;font-size:22px}.sg11{background:#ce322f;border-radius:4px;color:#fff}.sg12{background:#005798;border-radius:4px;color:#fff}
+.sg13,.sg20{background:#006854;color:white}.sg13{font-size:.8rem;border-radius:5px}.sg20{border-radius:50%}
+.ev.showMe{color:var(--mint);background:var(--mt)}
+.deviceCard .refs{gap:5px}
+#view .spotLine .lit{box-shadow:0 0 0 9999px rgba(13,25,48,.15);outline:3px solid #ee9a00;outline-offset:3px;background:#ffeb6d30;border-radius:6px}
+#view .spotLine{overflow:visible}
+#view .scroll:has(.spotLine){isolation:isolate}
+#aid{max-width:min(94vw,700px);max-height:89dvh;overflow-y:auto;overscroll-behavior:contain}
+.aidHead{background:var(--paper);border-bottom:1px solid var(--line);padding:10px 19px;position:sticky;top:0;z-index:3}
+.aidHead .act {display:flex;align-items:center;gap:5px;min-height:32px}
+.aidNav{margin:7px 0 1px;flex-wrap:nowrap;gap:6px;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.aidNav button{flex:1;white-space:nowrap;min-height:37px;color:var(--primary);background:var(--hint);padding:6px 9px;border-radius:9px;font-weight:600;font-size:.88rem}
+.aidNav button:hover,.aidNav button.active{background:#3456de;color:#fff}
+.aidBody{padding:18px 22px 26px}
+.aidBody h2{font-size:1.2rem;margin-bottom:10px}
+.aidAnswer{padding:13px 0}
+.aidAnswer+.aidAnswer{border-top:1px solid var(--line)}
+.aidAnswer b{display:block;font-size:1.03rem;line-height:1.36}
+.aidAnswer p{margin:6px 0;color:var(--sub);font-size:1rem;line-height:1.52}
+.readList{display:flex;flex-wrap:wrap;gap:6px 17px;font-size:.97rem;line-height:1.5;color:var(--sub)}
+.readList span{display:inline-block}
+.readList b{color:var(--ink)}
+.readingUnits{border-top:1px solid var(--line);margin-top:17px;padding-top:12px}
+.readingUnits h3{font-size:.9rem;margin-bottom:6px;color:var(--sub)}
+.aidBody .readList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.aidBody .readList span{padding:7px 0;border-bottom:1px solid var(--line)}
+.shortList.glossList .entry{padding:10px 3px;align-items:flex-start}
+.glossList .entry:hover{background:var(--hover)}
+#spoken .termTap{font-weight:inherit}
+#aid .result.entry small,.glossList .entry small{font-size:1rem;line-height:1.47;display:block;overflow:visible}
+@media(min-width:1051px){.diagram>.pin{max-height:calc(100dvh - var(--top) - 25px);overflow-y:auto}.diagram>.pin>*{flex-shrink:0}}
+@media(max-width:650px){
+ .deviceCard{gap:9px;padding:16px 0;grid-template-columns:30px minmax(0,1fr)}
+ .deviceSign{width:30px;height:30px}.deviceCard .refs .ev{font-size:.8rem;padding:6px 7px;gap:4px}
+ .deviceNav{gap:5px}
+ .deviceNav .chip{min-height:34px;padding:6px 9px;font-size:.8rem}
+ .aidNav{gap:4px}.aidNav button{font-size:.78rem;padding:6px 7px}
+ .aidBody{padding:15px}.aidHead{padding:7px 12px 10px}
+ #aid .aidBody .readList{display:flex;flex-direction:column;align-items:stretch}
+ .talkNav{padding-top:6px}
+ .talkNav>.between{margin-bottom:3px}
+ .talkWrap .meter{margin-bottom:5px}
+}
+@media(max-width:420px){.aidNav button{font-size:.74rem;letter-spacing:-.02em;padding:6px 5px}}
+@media(max-height:520px){.talkNav,.aidHead{position:static}}
+

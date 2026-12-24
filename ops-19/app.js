@@ -45,11 +45,11 @@ const bookmark=(key=path)=>`<button class="icoBtn ${saved.includes(key)?'chosen'
 const head=(t,small='',extra='')=>`<div class="headrow"><div><h1>${t}</h1>${small?`<p>${small}</p>`:''}</div>${extra}</div>`;
 const crumb=(link,t)=>`<a class="crumb" href="#${link}">${ico('left',16)}${t}</a>`;
 const btn=(to,title,ic='',cls='')=>`<a class="btn ${cls}" href="#${to}">${ic?ico(ic,18):''}${title}</a>`;
-const pdfbtn=(t,n,f='course')=>`<a class="btn" target="_blank" rel="noopener" href="${f}.pdf#page=${n}">${ico('file',17)}${t}</a>`;
+const pdfbtn=(t,n,f='course')=>`<a class="btn" target="_blank" rel="noopener" href="${f}.pdf?v=7#page=${n}">${ico('file',17)}${t}</a>`;
 const ref=(p,t,scope="")=>`<button class="ev" data-focus="${targetKey(p,t,scope)}" data-photo="course/${p}" title="${esc(pnames[p-1])}">${ico('file',15)}${t?t+' · ':''}с. ${p}</button>`;
 const refs=(ps,scope="")=>`<div class="refs">${ps.map(p=>Array.isArray(p)?ref(p[0],p[1],scope):ref(p,"",scope)).join('')}</div>`;
 const fold=(a,b,op=false)=>`<details class="fold"${op?' open':''}><summary><span>${a}</span>${ico('down',18,'chev')}</summary><div class="inside">${b}</div></details>`;
-const photo=(type,i,alt)=>`<button data-photo="${type}/${i}" class="photo" aria-label="Увеличить. ${esc(alt)}"><img src="assets/${type}${i}.webp" alt="${esc(alt)}"><span class="zoomIco">${ico('zoom',19)}</span></button>`;
+const photo=(type,i,alt)=>`<button data-photo="${type}/${i}" class="photo" aria-label="Увеличить. ${esc(alt)}"><img src="assets/${type}${i}.webp?v=7" alt="${esc(alt)}"><span class="zoomIco">${ico('zoom',19)}</span></button>`;
 const panelhd=(t,l='',more='')=>`<div class="panelHd"><h2>${t}</h2>${l?`<a class="act" href="#${l}">${more}${chev}</a>`:''}</div>`;
 const tile=(path,i,color,title,text)=>`<a class="tile" href="#${path}">${pict(i,color)}<h3>${title}</h3><p>${text}</p>${chev}</a>`;
 const note=(title,t,c='')=>`<div class="note ${c}"><strong>${title}</strong>${t}</div>`;
@@ -63,7 +63,7 @@ function shell(){
  document.documentElement.classList.toggle('dark',dark);
  $('#rail').innerHTML=`<a href="#home" class="brand"><img src="assets/logo.svg" alt=""><b>Защита<span>Курсовая работа</span></b></a>${links(nav.slice(0,2))}<div class="overline">Проект</div>${links(nav.slice(2,7))}<div class="overline">Подготовка</div>${links([studyLinks[0],nav[7],studyLinks[1],...nav.slice(8),studyLinks[2]])}<div class="footrail"><div class="overline">Документы</div>${pdfLinks()}</div>`;
  $('#top').innerHTML=`<div class="headin"><button class="searchbtn" data-search aria-label="Поиск">${ico('search',21)}<span>${innerWidth<600?'Поиск по материалам':'Поиск по слайдам, вопросам и терминам'}</span><kbd>${navigator.platform.includes('Mac')?'⌘':'Ctrl'} K</kbd></button><button class="icoBtn" data-theme title="Сменить тему" aria-label="Сменить тему">${ico(dark?'sun':'moon',21)}</button><a class="icoBtn ${section==='saved'?'chosen':''}" href="#saved" aria-label="Избранное" title="Избранное">${ico('bookmark',21)}</a><div class="user"><span class="ava">АН</span><div><strong>Александр Носов</strong><small>4-МД-7 · Вариант 19</small></div></div></div>`;
- $('#bottom').innerHTML=links([nav[0],['slides','slides','Слайды'],['rooms','rooms','План'],nav[7],['more','menu','Ещё']],'mobnav');
+ $('#bottom').innerHTML=links([nav[0],['slides','slides','Слайды'],['talk','mic','Речь'],nav[7],['more','menu','Ещё']],'mobnav');
 }
 function home(){
  return `<section class="hero"><img alt="" src="assets/campus.svg"><div><div class="eyebrow">«Северный чертёж»<i></i>Вариант 19</div><h1>Охранно-пожарная <br>сигнализация и СКУД</h1><div class="actions">${btn('slide/1','По слайдам','play')}${btn('rooms','План этажа','rooms','alt')}</div></div></section>
@@ -76,20 +76,21 @@ function home(){
 }
 function more(){return head('Все разделы','Александр Носов · 4-МД-7 · Вариант 19')+`<div class="stack"><div class="panel" style="padding:10px">${links([...studyLinks,...nav])}</div><section class="panel">${panelhd('Документы','course','Страницы')}${pdfLinks()}</section></div>`}
 function slides(){
- return head('Презентация','11 слайдов с речью, вопросами и ссылками на страницы курсовой.',`<div class="flex">${btn('talk','Речь','mic')}${pdfbtn('Презентация PDF',1,'slides')}<a class="btn" href="slides.pptx" download="Носов_Презентация_19.pptx">${ico('slides',17)}PowerPoint</a></div>`)+`<div class="grid3">${data.slides.map((s,i)=>`<a class="thumb" href="#slide/${i+1}"><img src="assets/slides${i+1}.webp" alt="" loading="lazy"><div class="txt"><small>Слайд ${i+1} · ${s.time}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`
+ return head('Презентация','11 слайдов с речью, вопросами и ссылками на страницы курсовой.',`<div class="flex">${btn('talk','Речь','mic')}${pdfbtn('Презентация PDF',1,'slides')}<a class="btn" href="slides.pptx?v=7" download="Носов_Презентация_19.pptx">${ico('slides',17)}PowerPoint</a></div>`)+`<div class="grid3">${data.slides.map((s,i)=>`<a class="thumb" href="#slide/${i+1}"><img src="assets/slides${i+1}.webp?v=7" alt="" loading="lazy"><div class="txt"><small>Слайд ${i+1} · ${s.time}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`
 }
 function slide(n){
  const s=data.slides[n-1],[text,pages,sc,q,link]=mapSlides[n-1];
  return crumb('slides','Презентация')+head('Слайд '+n+'. '+s.title)+`<div class="detail"><div class="stack">
  ${pager('slide',data.slides.map((s,i)=>(i+1)+' / 11 · '+s.title),n,1)}
  <div class="panel">${photo('slides',n,s.title)}</div><div class="between">${btn('talk/'+n,'Речь крупным шрифтом','mic')}${pageLinksFiles()}</div>
- ${n===2?'<section class="panel pad"><h3>Как читать план</h3>'+keyRooms()+'</section>':''}
+ ${linkedScheme[n-1]!=null?`<div class="panel pad"><h3>Почему приборы стоят именно здесь</h3><div class="refs">${btn('scheme/'+linkedScheme[n-1],'Разбор схемы '+data.schemes[linkedScheme[n-1]].letter,'scheme')}${btn('talk/'+n,'Ответы на защите','mic')}</div></div>`:''}
  <section class="panel pad nearSource"><h3>Где в курсовой</h3><p>${text}</p>${refs(pages,"t"+n)}<div class="flex" style="margin-top:16px">${btn([1,2].includes(n)?'rooms':link,[1,2].includes(n)?'План и помещения':n===10?'Разбор сметы':n>=8?'Расчёт питания':'Как работает система',n<3?'rooms':n===10?'wallet':n>=8?'battery':'layers')}</div></section>
  <article class="panel pad copy"><div class="between"><h2>Что сказать</h2><span class="pill">${ico('clock',15)}&nbsp;${s.time}</span></div>${s.cue?`<p class="hint">${s.cue}</p>`:''}${s.speech.map(p=>`<p>${p}</p>`).join('')}</article>
  <div class="pager">${n>1?btn('slide/'+(n-1),'Предыдущий'):''}${n<11?btn('slide/'+(n+1),'Слайд '+(n+1),'','primary'):btn('questions','К вопросам','questions','primary')}</div>
  </div><div class="stack">
 
  ${sc.length?`<section class="panel">${panelhd('Схемы')}${sc.map(schemeItem).join('')}</section>`:''}
+ <section class="panel pad"><h3>Расшифровки</h3>${atAGlance(n)}${keyRead(n)}</section>
  <section class="panel">${panelhd('Вопросы к слайду')}${[...new Set([...q,...qaList.flatMap((x,j)=>x[3]===n?[j+1]:[])])].map(qaItem).join('')}</section></div></div>`
 }
 const objectText='Я выбрал условный офис ООО «Северный чертёж» по плану 4-МД-7. В Ц2 и Ю1 инженеры проектируют системы зданий. В Ю5 они встречаются с заказчиками. Рядом с основной лестницей находятся пост охраны П4 и щитовая Ц4.';
@@ -127,9 +128,5 @@ function system(i){
 function schemeItem(i){
  const s=data.schemes[i];return `<a class="item" href="#scheme/${i}"><span class="num">${s.letter}</span><span class="t">${s.title}<small>Приложение ${s.letter} · с. ${s.page}</small></span>${chev}</a>`
 }
-function schemes(){return head('Шесть схем проекта','Три плана размещения и три схемы питания. На каждой странице есть разбор обозначений и пример ответа.')+`<div class="grid2">${data.schemes.map((s,i)=>`<a class="thumb" href="#scheme/${i}"><img src="assets/fig${s.page}.webp" loading="lazy" alt=""><div class="txt"><small>Приложение ${s.letter} · с. ${s.page}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`}
-function scheme(i){
- const s=data.schemes[i];return crumb('schemes','Схемы')+head(s.title,'Приложение '+s.letter+' · с. '+s.page)+`<div class="split"><div class="stack pin">${pager('scheme',data.schemes.map(s=>s.letter+' · '+s.title),i)}<div class="panel">${photo('fig',s.page,s.title)}<div class="pad"><p>${s.overview}</p><div class="refs">${ref(s.page,'Лист целиком')}${s.slides.map(n=>pageLinks(n)).join('')}</div></div></div><div class="flex">${btn(i<3?'rooms':'power/'+[1,2,4][i-3],i<3?'Проверить комнату':'К расчёту',i<3?'rooms':'battery')}</div></div>
- <div class="stack">${note('Как рассказать на защите',s.example,'green')}<section class="panel pad"><h2 style="margin-bottom:20px">Как читать схему</h2>${steps(s.steps.map(o=>[o.title,o.text]))}${refs(s.pages)}</section>${fold('Обозначения на схеме',s.legend.map(([k,v])=>`<div class="tech"><b>${k}</b><p>${v}</p></div>`).join(''),true)}${note('Важная деталь',s.caveat)}</div></div>`
-}
-
+function schemes(){return head('Шесть схем проекта','Три плана размещения и три схемы питания. На каждой странице есть разбор обозначений и пример ответа.')+`<div class="grid2">${data.schemes.map((s,i)=>`<a class="thumb" href="#scheme/${i}"><img src="assets/fig${s.page}.webp?v=7" loading="lazy" alt=""><div class="txt"><small>Приложение ${s.letter} · с. ${s.page}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`}
+function scheme(i){return schemePage(i)}

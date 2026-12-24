@@ -50,12 +50,12 @@ function defGroup(ids,head='Коротко о главном'){
  return `<section class="panel shortcuts shortList"><h2>${head}</h2><div class="entryGrid">${ids.map(i=>termRow(i)).join('')}</div></section>`;
 }
 function termChips(){
- return `<div class="chips scrollChips defChips">${['Д1','Д2','Д3','Д4','Ц2','Ю1','СКУД','Орион','РИП','ИБП','АКБ'].map(s=>`<button class="chip" data-lookup="${s}">${s}</button>`).join('')}</div>`;
+ return `<div class="chips scrollChips defChips">${['Д1','Д2','Д3','Д4','Ц2','Ю1','СКУД','Орион','Фотон-9','4,7 кОм','РИП','ИБП','АКБ'].map(s=>`<button class="chip" data-lookup="${s}">${s}</button>`).join('')}</div>`;
 }
 function defButton(group){
  return `<div class="refs">${group.map(i=>`<button class="ev" data-definition="${i}">${ico(dict[i].icon||'book',16)}${esc(dict[i].name)}</button>`).join('')}</div>`;
 }
-const inlineWords=Array.from(new Set(['мА','мкА',...dict.map(o=>o.name).filter(s=>s.length>=2&&s.length<21&&!/[,–]| и |[а-я]{3}/.test(s)), 'Орион Про','Орион','ИПР','ИСО','КПД','Сигнал-20П','Фотон-9','Иволга-Г','Proxy-5MSG'])).sort((a,b)=>b.length-a.length);
+const inlineWords=Array.from(new Set(['кОм','Ом','мА','мкА',...dict.map(o=>o.name).filter(s=>s.length>=2&&s.length<21&&!/[,–]| и |[а-я]{3}/.test(s)), 'Орион Про','Орион','ИПР','ИСО','КПД','Сигнал-20П','Фотон-9','Группа шлейфов','Иволга-Г','Proxy-5MSG'])).sort((a,b)=>b.length-a.length);
 const tokenRE=new RegExp('(?<![\\p{L}\\d])(?:'+inlineWords.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d])','gu');
 function inlineGlossary(root){
  if(!root||!document.createTreeWalker)return;

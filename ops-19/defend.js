@@ -11,16 +11,16 @@ function studyStrip(){
  return `<nav class="studyStrip" aria-label="Подготовка к защите">${studyLinks.map(([id,ic,title])=>`<a href="#${id}">${ico(ic,20)}<span>${title}</span></a>`).join('')}</nav>`
 }
 const resources=[
- ['Презентация','11 слайдов с заметками докладчика в PowerPoint.','slides','slides','Презентация','pptx','pdf'],
+ ['Презентация','11 слайдов, крупные схемы и заметки к выступлению.','slides','slides','Презентация','pptx','pdf'],
  ['Речь по слайдам','Текст выступления, подсказки для показа и страницы работы.','mic','talk','Речь_по_слайдам','docx','pdf'],
  ['Вопросы и ответы','48 возможных вопросов к защите с привязкой к слайдам.','questions','answers','Вопросы_и_ответы','docx','pdf'],
- ['Для телефона','Речь и все ответы в одном PDF с переходами. Его можно сохранить и читать без интернета.','book','speech','Защита_для_телефона','pdf'],
+ ['Для телефона','Речь на 11 слайдов, чтение единиц, подсказки и 48 вопросов. Открывается без интернета после скачивания.','book','speech','Защита_для_телефона','pdf'],
  ['Курсовая работа','Полная версия с титульным листом, заданием и шестью схемами. 50 страниц.','file','course','Курсовая','docx','pdf'],
  ['Страницы для замены','Только листы 1, 5, 6, 7 и 41. Сохранены исходная нумерация, рамки и сноски.','repeat','changes','Листы_1_5-7_41','docx','pdf']
 ];
 function downloads(r){
  const [title,desc,icon,stem,fn,...exts]=r;
- return `<article class="panel pad filecard"><div class="flex">${pict(icon)}<h2>${title}</h2></div><p>${desc}</p><div class="actions">${exts.map(ext=>`<a class="btn" aria-label="${title} · Скачать ${ext.toUpperCase()}" href="${stem}.${ext}" download="Носов_19_${fn}.${ext}">${ico('download',17)}${ext.toUpperCase()}</a>`).join('')}<a class="act" href="${stem}.pdf" target="_blank" rel="noopener">Открыть PDF ${ico('right',15)}</a></div></article>`;
+ return `<article class="panel pad filecard"><div class="flex">${pict(icon)}<h2>${title}</h2></div><p>${desc}</p><div class="actions">${exts.map(ext=>`<a class="btn" aria-label="${title} · Скачать ${ext.toUpperCase()}" href="${stem}.${ext}?v=7" download="Носов_19_${fn}.${ext}">${ico('download',17)}${ext.toUpperCase()}</a>`).join('')}<a class="act" href="${stem}.pdf?v=7" target="_blank" rel="noopener">Открыть PDF ${ico('right',15)}</a></div></article>`;
 }
 function filePage(){
  return head('Файлы к защите','ООО «Северный чертёж» · Носов Александр Александрович · 4-МД-7 · Вариант 19')+
@@ -52,17 +52,18 @@ function talkPage(n){
  return `<section class="talkWrap">
  <div class="between"><a class="act" href="#slide/${n}">${ico('left',16)}К слайду</a><a href="#files" class="act">${ico('download',17)}Файлы</a></div>
  <div class="talkNav"><div class="meter" aria-label="Слайды">${data.slides.map((s,i)=>`<a class="${i+1===n?'current':''}" ${i+1===n?'aria-current="step"':''} aria-label="Перейти к слайду ${i+1}" href="#talk/${i+1}">${i+1}</a>`).join('')}</div>
- <div class="between"><div id="clockcontrols"></div><div class="flex zoomfont"><button type="button" class="icoBtn" data-size="-2" aria-label="Уменьшить шрифт">А−</button><button type="button" class="icoBtn" data-size="2" aria-label="Увеличить шрифт">А+</button></div></div></div>
+ <div class="between"><div id="clockcontrols"></div><div class="flex zoomfont"><button type="button" class="icoBtn" data-size="-2" aria-label="Уменьшить шрифт">А−</button><button type="button" class="icoBtn" data-size="2" aria-label="Увеличить шрифт">А+</button></div></div>${hintNav(n)}</div>
  <article class="panel pad">
  <div class="between"><span class="overline">Слайд ${n} из 11 · ${slide.time}</span><button class="act" data-photo="slides/${n}">${ico('slides',17)}Показать</button></div>
  <h1>${slide.title}</h1>
  ${slide.cue?`<div class="direction">${slide.cue}</div>`:''}
- ${n===2?keyRooms():''}
+ ${linkedScheme[n-1]!=null?`<button class="act" style="margin-bottom:12px" data-aid="why" data-aidslide="${n}">${ico("scheme",17)} Почему так расставлены приборы</button>`:''}
  <div id="spoken" style="font-size:${Number(scale)}px">${slide.speech.map(t=>`<p>${t}</p>`).join('')}</div>
+ ${keyRead(n)}
  <div class="between talkActions">${n>1?btn('talk/'+(n-1),'Назад','left'):'<span></span>'}${n<11?`<a href="#talk/${n+1}" class="btn primary">Слайд ${n+1}${ico('right',17)}</a>`:`<button class="btn primary" data-complete>Завершить</button>`}</div>
  <div id="talkResult" role="status"></div>
  </article>
- <div class="stack"><div class="panel pad"><h3>В курсовой</h3>${refs(refsArr,"t"+n)}</div>
+ <div class="stack"><section class="panel pad"><h3>Короткие ответы</h3>${quickQA(n)}</section><section class="panel pad"><h3>Что означают обозначения</h3>${atAGlance(n)}</section><div class="panel pad"><h3>В курсовой</h3>${refs(refsArr,"t"+n)}</div>
  ${fold('Вопросы по слайду',[...new Set([...mapSlides[n-1][3],...qaList.flatMap((x,j)=>x[3]===n?[j+1]:[])])].map(qaItem).join(''))}
  ${n>1?'<a class="act" href="#talk/1">К началу речи</a>':''}</div></section>`;
 }

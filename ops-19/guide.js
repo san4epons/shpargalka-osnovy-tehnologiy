@@ -20,10 +20,10 @@ function powerGuide(k){
  </div></section>`;
 }
 function slideFocus(id){
- if(id==='slide8')return [4.9,28.2,50.7,51.8,'Охрана · левая таблица','Ток от батарей равен 1,455 А в дежурстве и 1,955 А с запасом на тревогу.','Нужно 46,09 А·ч. Выбрано 2 × 26 = 52 А·ч.'];
+ if(id==='slide8')return [72.27,17.92,24.38,53.33,'Охрана · таблица справа','Ток от батарей равен 1,455 А в дежурстве и 1,955 А с запасом на тревогу.','Нужно 46,09 А·ч. Выбрано 2 × 26 = 52 А·ч.'];
  if(!/^slide9\.[0-6]$/.test(id))return;
  const k=+id.split('.')[1],row=[5,0,2,1,4,3,5][k];
- return [4.9,34.1+row*8.6,48.1,8.65, (k?branchData[k-1][0]:'Время всего комплекса')+' · '+powerClock[k],(k===6||!k)?'Первым разрядится источник питания компьютера. 0,60 часа — это 36 минут.':'В таблице показано время. Расчёт приведён в курсовой на с. '+powerPage[k]+'.',''];
+ return [72.27,25.55+row*8.19,24.38,8.19, (k?branchData[k-1][0]:'Время всего комплекса')+' · '+powerClock[k],(k===6||!k)?'Первым разрядится источник питания компьютера. 0,60 часа — это 36 минут.':'В таблице показано время. Расчёт приведён в курсовой на с. '+powerPage[k]+'.',''];
 }
 const targetKey=(p,tag='',scope='')=>{
  const table=String(tag).match(/^Табл(?:ица|\.)\s*(\d+)(?!\d|[–-])/);
@@ -38,20 +38,20 @@ function showSource(src,focus=''){
  const fig=viewMode==='fig',slide=viewMode==='slides',max=slide?11:50;
  if(!['course','slides','fig'].includes(viewMode)||!(viewPage>=1&&viewPage<=max))return;
  const doc=slide?'slides':'course',title=slide?'Слайд '+viewPage:fig?(viewPage===6?'План этажа':'Схема '+data.schemes[viewPage-45].letter):'Курсовая · с. '+viewPage;
- const focusBox=slide?slideFocus(focus):viewMode==='course'&&Object.hasOwn(anchors,focus)?anchors[focus]:null;
+ const focusBox=fig?schemeFocus(viewPage,focus):slide?slideFocus(focus):viewMode==='course'&&Object.hasOwn(anchors,focus)?anchors[focus]:null;
  const links=slide?mapSlides[viewPage-1][1]:[];
  const k=focus==='slide8'?1:focus.startsWith('slide9.')?+focus.split('.')[1]:0;
  const shortcuts=slide?`<div class="slideLinks"><b>В курсовой</b> ${focusBox?ref(powerPage[k],powerFocus[k],'p'+k):''}${links.filter(([p])=>!focusBox||p!==powerPage[k]).map(([p,label])=>ref(p,label,'t'+viewPage)).join('')}</div>`:'';
- const note=focusBox?`<div class="focusRead"><div><strong>${esc(focusBox[4])}</strong><button class="act" data-highlight aria-pressed="true">${slide?'Весь слайд':'Вся страница'}</button></div>${focusBox[5]?`<p>${esc(focusBox[5])}</p>`:''}${focusBox[6]?`<b>${esc(focusBox[6])}</b>`:''}</div>`:'';
+ const note=focusBox?`<div class="focusRead"><div><strong>${esc(focusBox[4])}</strong><button class="act" data-highlight aria-pressed="true">${fig?'Вся схема':slide?'Весь слайд':'Вся страница'}</button></div>${focusBox[5]?`<p>${esc(focusBox[5])}</p>`:''}${focusBox[6]?`<b>${esc(focusBox[6])}</b>`:''}</div>`:'';
  const mark=focusBox?`<span class="lit" aria-hidden="true" style="left:${focusBox[0]}%;top:${focusBox[1]}%;width:${focusBox[2]}%;height:${focusBox[3]}%"></span>`:'';
- v.innerHTML=`<header><b>${title}</b>${['minus','plus','fit','close'].map((ic,i)=>`<button data-zoom="${ic}" class="icoBtn" aria-label="${['Уменьшить','Увеличить','По ширине','Закрыть'][i]}">${ico(ic)}</button>`).join('')}</header>${note}<div class="scroll"><div class="canvasSheet"><img alt="${title}" src="assets/${viewMode}${viewPage}.webp">${mark}</div></div>${shortcuts}<div class="pager">${!fig?`<button class="icoBtn" aria-label="Предыдущая страница" data-photo="${viewMode}/${viewPage-1}" ${viewPage===1?'disabled':''}>${ico('left')}</button>`:''}
- <a href="${doc}.pdf#page=${viewPage}" target="_blank" rel="noopener">${ico('file',16)}PDF · ${viewPage} из ${max}</a>${!fig?`<button class="icoBtn" data-photo="${viewMode}/${viewPage+1}" aria-label="Следующая страница" ${viewPage===max?'disabled':''}>${ico('right')}</button>`:''}</div>`;
+ v.innerHTML=`<header><b>${title}</b>${['minus','plus','fit','close'].map((ic,i)=>`<button data-zoom="${ic}" class="icoBtn" aria-label="${['Уменьшить','Увеличить','По ширине','Закрыть'][i]}">${ico(ic)}</button>`).join('')}</header>${note}<div class="scroll"><div class="canvasSheet ${fig?'spotLine':''}"><img alt="${title}" src="assets/${viewMode}${viewPage}.webp?v=7">${mark}</div></div>${shortcuts}<div class="pager">${!fig?`<button class="icoBtn" aria-label="Предыдущая страница" data-photo="${viewMode}/${viewPage-1}" ${viewPage===1?'disabled':''}>${ico('left')}</button>`:''}
+ <a href="${doc}.pdf?v=7#page=${viewPage}" target="_blank" rel="noopener">${ico('file',16)}PDF · ${viewPage} из ${max}</a>${!fig?`<button class="icoBtn" data-photo="${viewMode}/${viewPage+1}" aria-label="Следующая страница" ${viewPage===max?'disabled':''}>${ico('right')}</button>`:''}</div>`;
  if(!v.open)v.showModal();
  const sheet=v.querySelector('.canvasSheet'),pic=sheet.querySelector('img'),box=sheet.parentElement;
  zoom=1;
  function center(active){
   if(!sheet.isConnected)return;
-  zoom=active&&!slide&&focusBox?Math.min(1.38,Math.max(1,96/focusBox[2])):1;
+  zoom=active&&focusBox?(fig?Math.min(box.clientWidth<680?4.25:1.9,Math.max(1,76/focusBox[2])):slide?(box.clientWidth<600?2.45:1):Math.min(1.38,Math.max(1,96/focusBox[2]))):1;
   sheet.style.width=zoom*100+'%';
   box.scrollTop=active&&focusBox?Math.max(0,Math.min(sheet.offsetHeight*focusBox[1]/100-15,sheet.offsetHeight*(focusBox[1]+focusBox[3]/2)/100-box.clientHeight/2)):0;
   box.scrollLeft=active&&focusBox?sheet.offsetWidth*(focusBox[0]+focusBox[2]/2)/100-box.clientWidth/2:0;
@@ -59,7 +59,7 @@ function showSource(src,focus=''){
  const markCtl=v.querySelector('[data-highlight]');
  if(markCtl)markCtl.onclick=()=>{
   const active=markCtl.getAttribute('aria-pressed')!=='true';
-  markCtl.setAttribute('aria-pressed',String(active));markCtl.textContent=active?(slide?'Весь слайд':'Вся страница'):'К выделению';
+  markCtl.setAttribute('aria-pressed',String(active));markCtl.textContent=active?(fig?'Вся схема':slide?'Весь слайд':'Вся страница'):'К выделению';
   sheet.querySelector('.lit').hidden=!active;center(active);
  };
  const onload=()=>requestAnimationFrame(()=>center(Boolean(focusBox)));
