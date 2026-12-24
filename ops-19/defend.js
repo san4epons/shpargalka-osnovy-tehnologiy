@@ -13,7 +13,7 @@ function studyStrip(){
 const resources=[
  ['Презентация','11 слайдов, крупные схемы и заметки к выступлению.','slides','slides','Презентация','pptx','pdf'],
  ['Речь по слайдам','Текст выступления, подсказки для показа и страницы работы.','mic','talk','Речь_по_слайдам','docx','pdf'],
- ['Вопросы и ответы','48 вопросов в файлах. Ещё 39 с разбором проекта доступны в разделе «Вопросы» на сайте.','questions','answers','Вопросы_и_ответы','docx','pdf'],
+ ['Вопросы и ответы','48 вопросов в файлах. Ещё 42 с разбором проекта доступны в разделе «Вопросы» на сайте.','questions','answers','Вопросы_и_ответы','docx','pdf'],
  ['Для телефона','Речь на 11 слайдов, чтение единиц, подсказки и 48 вопросов. Открывается без интернета после скачивания.','book','speech','Защита_для_телефона','pdf'],
  ['Курсовая работа','Полная версия с титульным листом, заданием и шестью схемами. 50 страниц.','file','course','Курсовая','docx','pdf'],
  ['Страницы для замены','Только листы 1, 5, 6, 7 и 41. Сохранены исходная нумерация, рамки и сноски.','repeat','changes','Листы_1_5-7_41','docx','pdf']
@@ -58,7 +58,7 @@ function talkPage(n){
  <h1>${slide.title}</h1>
  ${presentationDetails[n]?speechPreview(n):slide.cue?`<div class="direction">${slide.cue}</div>`:''}
  ${linkedScheme[n-1]!=null?`<button class="act" style="margin-bottom:12px" data-aid="why" data-aidslide="${n}">${ico("scheme",17)} Почему так расставлены приборы</button>`:''}
- <div id="spoken" style="font-size:${Number(scale)}px">${n===4?detailedGuardSpeech():slide.speech.map(t=>`<p>${t}</p>`).join('')}</div>
+ <div id="spoken" style="font-size:${Number(scale)}px">${n===4?detailedGuardSpeech():n===5?detailedFireSpeech():slide.speech.map(t=>`<p>${t}</p>`).join('')}</div>
  ${keyRead(n)}
  <div class="between talkActions">${n>1?btn('talk/'+(n-1),'Назад','left'):'<span></span>'}${n<11?`<a href="#talk/${n+1}" class="btn primary">Слайд ${n+1}${ico('right',17)}</a>`:`<button class="btn primary" data-complete>Завершить</button>`}</div>
  <div id="talkResult" role="status"></div>

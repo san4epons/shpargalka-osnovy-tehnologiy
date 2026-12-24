@@ -35,6 +35,7 @@ function openingStats(doors,windows){
  return `<strong>${doors} + ${windows} = ${total} для охраны</strong><div>С отдельными контактами СКУД <b>${total} + 4 = ${total+4}</b></div><div>Если каждую створку вывести отдельно, вместе с движением нужно <b>30 + ${total} = ${loops}</b> входов. Блоков охраны по 20 входов потребуется <b>${units}</b>.</div>`;
 }
 function oralHelp(n){
+ if(lineQuestions.includes(n))return '<div class="refs">'+[[88,'Почему выбрал'],[89,'Отличие от адресной'],[90,'Что значит ПС2.08']].filter(([i])=>i!==n).map(([i,title])=>btn('qa/'+i,title,'questions')).join('')+btn('talk/5','Речь к слайду 5','mic')+'</div>';
  if([49,50,51,52,57,58,59].includes(n))return openingPlan(n);
  if(n===65||n===66)return `<div class="refs">${btn('room/Л4','Л4 · санузел')}${btn('room/П1','П1 · санузел')}${btn('rooms','План этажа','rooms')}</div>`;
  if([68,69,73,74,75,76,77].includes(n))return `<div class="refs">${btn('qa/'+(n===73?69:73),n===73?'Сколько нужно контроллеров?':'Почему нет турникета?')}${btn('scheme/2','Четыре двери','key')}</div>`;

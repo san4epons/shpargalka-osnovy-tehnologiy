@@ -132,6 +132,7 @@ function savedScreen(){
  return head('Избранное','Сохранённые в этом браузере материалы.')+(rows.length?`<div class="panel" style="padding:8px">${rows.map(r=>`<div class="between">${result(r)}${bookmark(r.path)}</div>`).join('')}</div>`:empty('Пока нет закладок','Нажмите на значок закладки рядом со слайдом, вопросом или термином.'))
 }
 const filters={terms:0,questions:0};
+const questionGroup=n=>lineQuestions.includes(n)?'Тип сигнализации':titleGroup[Math.floor((n-1)/8)];
 function filterPage(kind){
  const t=kind==='terms', f=filters[kind];
  let groups=t?['Все',...new Set(data.terms.map(v=>v.cat))].map((x,i)=>[x,i]):oralChoices;
@@ -142,6 +143,7 @@ function collection(){
  const t=section==='terms',f=filters[section],q=$('#local').value.trim(),group=t?[...new Set(data.terms.map(v=>v.cat))][f-1]:'';
  let entries=(q?findHits(!t&&/^\d+$/.test(q)&&!oralSearch(q).length?'вопрос '+q:q,index.length):index).filter(x=>x.path.startsWith(t?'term/':'qa/')).map(x=>+x.path.split('/')[1]);
  entries=entries.filter(i=>!f||(t?data.terms[i].cat===group:oralSelect(i,f)));
+ if(!q&&!t&&f===12)entries=[...lineQuestions];
  if(!q&&!t&&!f)entries=[...new Set([...oralFirst,...entries.slice(48),...entries])];
  
  if(!q&&t)entries.sort((a,b)=>data.terms[a].name.localeCompare(data.terms[b].name,'ru',{numeric:true}));
@@ -150,14 +152,14 @@ function collection(){
  $('#collection').innerHTML=entries.length?`<div class="small" style="margin-bottom:10px">Найдено ${entries.length}</div><div class="${t?'entryGrid shortList panel':'stack sm'}">${entries.map(n=>{
   if(t)return termRow(n);
   const [title,a,pg,s,pw]=qaList[n-1];
-  return fold(`<small style="display:block;margin-bottom:6px">${n}. ${titleGroup[Math.floor((n-1)/8)]} · слайд ${s}${optionalDesign(n)?" · дополнение":""}</small>${title}`,`<p>${a}</p>${oralEvidence(n)}<div class="refs">${pageLinks(s)}${pg.map(p=>ref(p,'',pw!==null?'p'+pw:'t'+s)).join('')}${btn('qa/'+n,[49,50,51,52,57,58,59].includes(n)?'Посмотреть подсчёт':'Подробнее')}${bookmark('qa/'+n)}</div>`)
+  return fold(`<small style="display:block;margin-bottom:6px">${n}. ${questionGroup(n)} · слайд ${s}${optionalDesign(n)?" · дополнение":""}</small>${title}`,`<p>${a}</p>${oralEvidence(n)}<div class="refs">${pageLinks(s)}${pg.map(p=>ref(p,'',qaScope(n,s,pw))).join('')}${btn('qa/'+n,[49,50,51,52,57,58,59].includes(n)?'Посмотреть подсчёт':'Подробнее')}${bookmark('qa/'+n)}</div>`)
  }).join('')}</div>`:(quick.length?'':empty('Совпадений нет','Выберите «Все» или попробуйте более короткий запрос.'));
  inlineGlossary($('#collection'));
 }
 function qa(n){
  const [title,a,pp,sl,pw]=qaList[n-1];
- return `<div class="reading">${crumb('questions','Вопросы к защите')}<div class="stack">${pager('qa',qaList.map((o,i)=>'Вопрос '+(i+1)+' · '+titleGroup[Math.floor(i/8)]),n,1)}
- <article class="panel pad copy"><h1 style="font-size:clamp(1.38rem,3vw,1.9rem);margin-bottom:18px">${title}</h1>${note(optionalDesign(n)?'Дополнение к защите':'Ответ на защите',a,'green')}${n===83?batteryOverview():""}${oralEvidence(n)}${oralHelp(n)}<div class="sectionHead" style="margin-top:22px"><h3>${optionalDesign(n)?"Исходные данные в курсовой":"В курсовой"}</h3></div>${refs(pp.map(p=>[p,pnames[p-1]]),pw!==null?'p'+pw:'t'+sl)}
+ return `<div class="reading">${crumb('questions','Вопросы к защите')}<div class="stack">${pager('qa',qaList.map((o,i)=>'Вопрос '+(i+1)+' · '+questionGroup(i+1)),n,1)}
+ <article class="panel pad copy"><h1 style="font-size:clamp(1.38rem,3vw,1.9rem);margin-bottom:18px">${title}</h1>${note(optionalDesign(n)?'Дополнение к защите':'Ответ на защите',a,'green')}${n===83?batteryOverview():""}${oralEvidence(n)}${oralHelp(n)}<div class="sectionHead" style="margin-top:22px"><h3>${optionalDesign(n)?"Исходные данные в курсовой":"В курсовой"}</h3></div>${refs(pp.map(p=>[p,pnames[p-1]]),qaScope(n,sl,pw))}
  <div class="refs">${pageLinks(sl)}${pw!==null?btn('power/'+pw,'Как посчитано','battery'):n===18?btn('room/Ц4','Щитовая','rooms'):n===46||n===48||sl===2?btn('rooms','План этажа','rooms'):n===47?btn('sys/1','Вид пожарной системы','fire'):n===38||n===39?btn('budget','Смета','wallet'):''}${mapSlides[sl-1][2].map(j=>btn('scheme/'+j,'Схема '+data.schemes[j].letter)).join('')}</div></article>
  ${n===41?`<div class="panel pad">${steps(powerData[1][3])}</div>`:''}</div></div>`
 }
