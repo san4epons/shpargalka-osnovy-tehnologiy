@@ -45,11 +45,11 @@ const bookmark=(key=path)=>`<button class="icoBtn ${saved.includes(key)?'chosen'
 const head=(t,small='',extra='')=>`<div class="headrow"><div><h1>${t}</h1>${small?`<p>${small}</p>`:''}</div>${extra}</div>`;
 const crumb=(link,t)=>`<a class="crumb" href="#${link}">${ico('left',16)}${t}</a>`;
 const btn=(to,title,ic='',cls='')=>`<a class="btn ${cls}" href="#${to}">${ic?ico(ic,18):''}${title}</a>`;
-const pdfbtn=(t,n,f='course')=>`<a class="btn" target="_blank" rel="noopener" href="${f}.pdf?v=7#page=${n}">${ico('file',17)}${t}</a>`;
+const pdfbtn=(t,n,f='course')=>`<a class="btn" target="_blank" rel="noopener" href="${f}.pdf?v=9#page=${n}">${ico('file',17)}${t}</a>`;
 const ref=(p,t,scope="")=>`<button class="ev" data-focus="${targetKey(p,t,scope)}" data-photo="course/${p}" title="${esc(pnames[p-1])}">${ico('file',15)}${t?t+' · ':''}с. ${p}</button>`;
 const refs=(ps,scope="")=>`<div class="refs">${ps.map(p=>Array.isArray(p)?ref(p[0],p[1],scope):ref(p,"",scope)).join('')}</div>`;
 const fold=(a,b,op=false)=>`<details class="fold"${op?' open':''}><summary><span>${a}</span>${ico('down',18,'chev')}</summary><div class="inside">${b}</div></details>`;
-const photo=(type,i,alt)=>interactivePhoto(type,i,`<button data-photo="${type}/${i}" class="photo" aria-label="Увеличить. ${esc(alt)}"><img src="assets/${type}${i}.webp?v=7" alt="${esc(alt)}"><span class="zoomIco">${ico('zoom',19)}</span></button>`);
+const photo=(type,i,alt)=>interactivePhoto(type,i,`<button data-photo="${type}/${i}" class="photo" aria-label="Увеличить. ${esc(alt)}"><img src="assets/${type}${i}.webp?v=9" alt="${esc(alt)}"><span class="zoomIco">${ico('zoom',19)}</span></button>`);
 const panelhd=(t,l='',more='')=>`<div class="panelHd"><h2>${t}</h2>${l?`<a class="act" href="#${l}">${more}${chev}</a>`:''}</div>`;
 const tile=(path,i,color,title,text)=>`<a class="tile" href="#${path}">${pict(i,color)}<h3>${title}</h3><p>${text}</p>${chev}</a>`;
 const note=(title,t,c='')=>`<div class="note ${c}"><strong>${title}</strong>${t}</div>`;
@@ -70,13 +70,13 @@ function home(){
  ${studyStrip()}
  <section class="section"><div class="sectionHead"><h2>Разбор проекта</h2><a class="act" href="#systems">Все системы ${chev}</a></div>
  <div class="grid3 key3">${tile('power','battery','mint','Резервное питание','25 ч 36 мин автономной работы')}${tile('budget','wallet','or','Смета проекта','1 062 695 ₽ без монтажа')}${tile('schemes','scheme','pur','Схемы подключения','6 схем с пояснениями')}</div></section>
- <div class="columns"><section class="panel">${panelhd('Вопросы к защите','questions','Все '+qaList.length)}${[41,42,46,47,38].map(qaItem).join('')}</section>
+ <div class="columns"><section class="panel">${panelhd('Вопросы к защите','questions','Все '+qaList.length)}${[49,57,73,65,41].map(qaItem).join('')}</section>
  <section class="panel">${panelhd('Словарь','terms','Все термины')}${[2,12,13,14,17].map(i=>termItem(data.terms[i],i)).join('')}</section></div>
  <section class="section panel">${panelhd('Материалы','files','Все файлы')}${pdfLinks()}</section>`;
 }
 function more(){return head('Все разделы','Александр Носов · 4-МД-7 · Вариант 19')+`<div class="stack"><div class="panel" style="padding:10px">${links([...studyLinks,...nav])}</div><section class="panel">${panelhd('Документы','course','Страницы')}${pdfLinks()}</section></div>`}
 function slides(){
- return head('Презентация','11 слайдов с речью, вопросами и ссылками на страницы курсовой.',`<div class="flex">${btn('talk','Речь','mic')}${pdfbtn('Презентация PDF',1,'slides')}<a class="btn" href="slides.pptx?v=7" download="Носов_Презентация_19.pptx">${ico('slides',17)}PowerPoint</a></div>`)+`<div class="grid3">${data.slides.map((s,i)=>`<a class="thumb" href="#slide/${i+1}"><img src="assets/slides${i+1}.webp?v=7" alt="" loading="lazy"><div class="txt"><small>Слайд ${i+1} · ${s.time}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`
+ return head('Презентация','11 слайдов с речью, вопросами и ссылками на страницы курсовой.',`<div class="flex">${btn('talk','Речь','mic')}${pdfbtn('Презентация PDF',1,'slides')}<a class="btn" href="slides.pptx?v=9" download="Носов_Презентация_19.pptx">${ico('slides',17)}PowerPoint</a></div>`)+`<div class="grid3">${data.slides.map((s,i)=>`<a class="thumb" href="#slide/${i+1}"><img src="assets/slides${i+1}.webp?v=9" alt="" loading="lazy"><div class="txt"><small>Слайд ${i+1} · ${s.time}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`
 }
 function slide(n){
  const s=data.slides[n-1],[text,pages,sc,q,link]=mapSlides[n-1];
@@ -128,5 +128,5 @@ function system(i){
 function schemeItem(i){
  const s=data.schemes[i];return `<a class="item" href="#scheme/${i}"><span class="num">${s.letter}</span><span class="t">${s.title}<small>Приложение ${s.letter} · с. ${s.page}</small></span>${chev}</a>`
 }
-function schemes(){return head('Шесть схем проекта','Откройте схему и нажмите на датчик, дверь или блок питания. В карточке видно, как он работает и почему выбран для этого места.')+`<div class="grid2">${data.schemes.map((s,i)=>`<a class="thumb" href="#scheme/${i}"><img src="assets/fig${s.page}.webp?v=7" loading="lazy" alt=""><div class="txt"><small>Приложение ${s.letter} · с. ${s.page}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`}
+function schemes(){return head('Шесть схем проекта','Откройте схему и нажмите на датчик, дверь или блок питания. В карточке видно, как он работает и почему выбран для этого места.')+`<div class="grid2">${data.schemes.map((s,i)=>`<a class="thumb" href="#scheme/${i}"><img src="assets/fig${s.page}.webp?v=9" loading="lazy" alt=""><div class="txt"><small>Приложение ${s.letter} · с. ${s.page}</small><h3>${s.title}</h3></div></a>`).join('')}</div>`}
 function scheme(i){return schemePage(i)}

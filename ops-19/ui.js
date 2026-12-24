@@ -64,7 +64,7 @@ const collect=(v)=>typeof v==='string'?v:Array.isArray(v)?v.map(collect).join(' 
 const index=[];
 function add(title,sub,aliases,path,type,icon){index.push({title,sub,aliases,path,type,icon})}
 data.slides.forEach((s,i)=>add('Слайд '+(i+1)+'. '+s.title,mapSlides[i][0],s.content+' '+s.speech.join(' '),'slide/'+(i+1),'Слайд','slides'));
-qaList.forEach(([q,a],i)=>add(q,a,(['','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','ток акб нагрузка на батарею','автономные источники питания','как рассчитали ток ибп','минимум запаса','единицы','объект какая организация административное здание какой объект мы брали взяли взят','вид пожарки тип пс пожарная безадресная радиальная','что где установили расположили комнатах'][i]||'')+' вопрос '+(i+1),'qa/'+(i+1),'Вопрос '+(i+1),'questions'));
+qaList.forEach(([q,a],i)=>add(q,a,(['','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','ток акб нагрузка на батарею','автономные источники питания','как рассчитали ток ибп','минимум запаса','единицы','объект какая организация административное здание какой объект мы брали взяли взят','вид пожарки тип пс пожарная безадресная радиальная','что где установили расположили комнатах'][i]||extraOral[i-48]?.[4]||'')+' вопрос '+(i+1),'qa/'+(i+1),'Вопрос '+(i+1),'questions'));
 add('Объект и план этажа',objectText,'какие помещения где разместили план что расположили','rooms','Объект','rooms');
 rooms.forEach(r=>add(roomName(r),r.why+' '+r.os+' '+r.ps+' '+r.sound+' '+r.access,r.id+' '+(r.area||'')+' '+(r.id==='Ц4'?'щитовая Д4 О2.18 О2.08 ПС2.08':r.id==='П4'?'пост дежурный д2':''),'room/'+r.id,'Помещение','rooms'));
 sys.forEach(([h,s,ic,t,st],i)=>add(h,t+' '+collect(st),s+' '+(i===1?'пожарка вид пожарной сигнализации тип пожарки адресная безадресная':''),'sys/'+i,'Система',ic));
@@ -78,7 +78,7 @@ add('Сколько потребляет весь комплекс и на ск�
 add('Какие страницы изменились?', 'С. 1, 5, 6, 7 и 41. Офис ООО «Северный чертёж». Пять страниц для печати в одном PDF.', 'измененные переделанные распечатать печать замена листов', 'course','Курсовая','file');
 add('Скачать материалы к защите','Курсовая, слайды, речь, ответы, пять листов для печати и памятка для телефона.','скачать документы файлы pdf пдф ворд word docx pptx презентация power point распечатать для телефона','files','Файлы','download');
 add('Речь по слайдам','Текст выступления, секундомер и регулируемый размер шрифта.','таймер секундомер выступление репетиция текст слайдов говорить','talk','Речь','mic');
-add('Тренировка ответов','Проверьте себя по 48 вопросам. Отмеченные вопросы можно пройти ещё раз.','проверка себя тест экзамен тренажер выучить карточки','practice','Вопросы','training');
+add('Тренировка ответов','Проверьте себя по всем вопросам. Отмеченные вопросы можно пройти ещё раз.','проверка себя тест экзамен тренажер выучить карточки','practice','Вопросы','training');
 registerDevices();
 makeSearchIndex(index);
 function findHits(q,limit=55){
@@ -119,7 +119,7 @@ function findHits(q,limit=55){
   [/нагруз.*(?:акб|батар|аккум)/,['qa/41','power/1','power/0']],
   [/автономн.*источник/,['qa/42','power/0','sys/5']]
  ].find(([re])=>re.test(str))?.[1]||[];
- return [...new Set([...directTerms(q).map(n=>index.find(r=>r.path==="term/"+n)).filter(Boolean),...deviceMatches(str).map(p=>index.find(r=>r.path===p)).filter(Boolean),...preferred.map(p=>index.find(r=>r.path===p)).filter(Boolean),...smartSearch(q,limit)])].slice(0,limit)
+ return [...new Set([...oralSearch(str).map(p=>index.find(r=>r.path===p)).filter(Boolean),...directTerms(q).map(n=>index.find(r=>r.path==="term/"+n)).filter(Boolean),...deviceMatches(str).map(p=>index.find(r=>r.path===p)).filter(Boolean),...preferred.map(p=>index.find(r=>r.path===p)).filter(Boolean),...smartSearch(q,limit)])].slice(0,limit)
 }
 function result(r,k=''){
  if(r.path.startsWith('term/'))return termRow(+r.path.split('/')[1]);
@@ -133,29 +133,30 @@ function savedScreen(){
 const filters={terms:0,questions:0};
 function filterPage(kind){
  const t=kind==='terms', f=filters[kind];
- let groups=t?['Все',...new Set(data.terms.map(v=>v.cat))]:['Все','В первую очередь',...qpairs];
- return head(t?'Словарь':'Вопросы к защите',t?data.terms.length+' терминов, сокращений и обозначений с примерами из проекта.':'48 вопросов с ответами, слайдами и страницами курсовой.',t?'':`<div class="flex">${btn('practice','Тренировка','training')}${pdfbtn('Ответы PDF',1,'answers')}</div>`)+`<div class="sbar">${ico('search')}<input type="search" id="local" aria-label="Поиск внутри раздела" placeholder="${t?'Например, ИБП, ШС или RS-485':'Д1, Ц2, Орион, СКУД или вопрос'}"></div><div class="chips scrollChips">${groups.map((g,i)=>`<button data-filter="${i}" class="chip ${i===f?'sel':''}">${g}</button>`).join('')}</div><div id="quickDefs"></div><div id="collection"></div>`
+ let groups=t?['Все',...new Set(data.terms.map(v=>v.cat))].map((x,i)=>[x,i]):oralChoices;
+ return head(t?'Словарь':'Вопросы к защите',t?data.terms.length+' терминов, сокращений и обозначений с примерами из проекта.':qaList.length+' вопросов с ответами. Дополнительные расчёты отмечены отдельно.',t?'':`<div class="flex">${btn('practice','Тренировка','training')}${pdfbtn('48 вопросов в PDF',1,'answers')}</div>`)+`<div class="sbar">${ico('search')}<input type="search" id="local" aria-label="Поиск внутри раздела" placeholder="${t?'Например, ИБП, ШС или RS-485':'Турникет, окна, санузлы, шлейфы…'}"></div><div class="chips scrollChips">${groups.map(([g,i])=>`<button data-filter="${i}" class="chip ${i===f?'sel':''}">${g}</button>`).join('')}</div><div id="quickDefs"></div><div id="collection"></div>`
 }
 function collection(){
  if(!$('#local'))return;
  const t=section==='terms',f=filters[section],q=$('#local').value.trim(),group=t?[...new Set(data.terms.map(v=>v.cat))][f-1]:'';
- let entries=(q?findHits(!t&&/^\d+$/.test(q)?'вопрос '+q:q,index.length):index).filter(x=>x.path.startsWith(t?'term/':'qa/')).map(x=>+x.path.split('/')[1]);
- entries=entries.filter(i=>!f||(t?data.terms[i].cat===group:(f===1?i>40:Math.floor((i-1)/8)===f-2)));
- if(!q&&!t&&!f)entries=entries.slice(40).concat(entries.slice(0,40));
+ let entries=(q?findHits(!t&&/^\d+$/.test(q)&&!oralSearch(q).length?'вопрос '+q:q,index.length):index).filter(x=>x.path.startsWith(t?'term/':'qa/')).map(x=>+x.path.split('/')[1]);
+ entries=entries.filter(i=>!f||(t?data.terms[i].cat===group:oralSelect(i,f)));
+ if(!q&&!t&&!f)entries=[...new Set([...oralFirst,...entries.slice(48),...entries])];
+ 
  if(!q&&t)entries.sort((a,b)=>data.terms[a].name.localeCompare(data.terms[b].name,'ru',{numeric:true}));
  const quick=!t&&q?findHits(q,24).filter(r=>r.path.startsWith('term/')).slice(0,4).map(r=>+r.path.split('/')[1]):[];
- $('#quickDefs').innerHTML=f?'':q?(quick.length?defGroup(quick,'Расшифровка'):''):termChips()+(!t?defGroup(hotList.slice(0,4),'Частые обозначения'):'');
+ $('#quickDefs').innerHTML=f?'':q?(quick.length?defGroup(quick,'Расшифровка'):''):(t?termChips():oralShortcuts());
  $('#collection').innerHTML=entries.length?`<div class="small" style="margin-bottom:10px">Найдено ${entries.length}</div><div class="${t?'entryGrid shortList panel':'stack sm'}">${entries.map(n=>{
   if(t)return termRow(n);
   const [title,a,pg,s,pw]=qaList[n-1];
-  return fold(`<small style="display:block;margin-bottom:6px">${n}. ${titleGroup[Math.floor((n-1)/8)]} · слайд ${s}</small>${title}`,`<p>${a}</p><div class="refs">${pageLinks(s)}${pg.map(p=>ref(p,'',pw!==null?'p'+pw:'t'+s)).join('')}${btn('qa/'+n,'Подробнее')}${bookmark('qa/'+n)}</div>`)
+  return fold(`<small style="display:block;margin-bottom:6px">${n}. ${titleGroup[Math.floor((n-1)/8)]} · слайд ${s}${optionalDesign(n)?" · дополнение":""}</small>${title}`,`<p>${a}</p>${oralEvidence(n)}<div class="refs">${pageLinks(s)}${pg.map(p=>ref(p,'',pw!==null?'p'+pw:'t'+s)).join('')}${btn('qa/'+n,[49,50,51,52,57,58,59].includes(n)?'Посмотреть подсчёт':'Подробнее')}${bookmark('qa/'+n)}</div>`)
  }).join('')}</div>`:(quick.length?'':empty('Совпадений нет','Выберите «Все» или попробуйте более короткий запрос.'));
  inlineGlossary($('#collection'));
 }
 function qa(n){
  const [title,a,pp,sl,pw]=qaList[n-1];
  return `<div class="reading">${crumb('questions','Вопросы к защите')}<div class="stack">${pager('qa',qaList.map((o,i)=>'Вопрос '+(i+1)+' · '+titleGroup[Math.floor(i/8)]),n,1)}
- <article class="panel pad copy"><h1 style="font-size:clamp(1.38rem,3vw,1.9rem);margin-bottom:18px">${title}</h1>${note('Ответ на защите',a,'green')}<div class="sectionHead" style="margin-top:22px"><h3>В курсовой</h3></div>${refs(pp.map(p=>[p,pnames[p-1]]),pw!==null?'p'+pw:'t'+sl)}
+ <article class="panel pad copy"><h1 style="font-size:clamp(1.38rem,3vw,1.9rem);margin-bottom:18px">${title}</h1>${note(optionalDesign(n)?'Дополнение к защите':'Ответ на защите',a,'green')}${oralEvidence(n)}${oralHelp(n)}<div class="sectionHead" style="margin-top:22px"><h3>${optionalDesign(n)?"Исходные данные в курсовой":"В курсовой"}</h3></div>${refs(pp.map(p=>[p,pnames[p-1]]),pw!==null?'p'+pw:'t'+sl)}
  <div class="refs">${pageLinks(sl)}${pw!==null?btn('power/'+pw,'Как посчитано','battery'):n===18?btn('room/Ц4','Щитовая','rooms'):n===46||n===48||sl===2?btn('rooms','План этажа','rooms'):n===47?btn('sys/1','Вид пожарной системы','fire'):n===38||n===39?btn('budget','Смета','wallet'):''}${mapSlides[sl-1][2].map(j=>btn('scheme/'+j,'Схема '+data.schemes[j].letter)).join('')}</div></article>
  ${n===41?`<div class="panel pad">${steps(powerData[1][3])}</div>`:''}</div></div>`
 }
@@ -179,7 +180,7 @@ function notify(s){clearTimeout(tick);$('#toast').textContent=s;$('#toast').clas
 let pick=-1;
 function searchItems(){
  const q=$('#query').value.trim();
- let items=q?findHits(q,55):['qa/41','qa/42','qa/46','qa/47','room/Ц4','budget'].map(p=>index.find(r=>r.path===p));
+ let items=q?findHits(q,55):['qa/49','qa/57','qa/73','qa/65','qa/41','qa/71'].map(p=>index.find(r=>r.path===p));
  const recent=get('recent',[]).map(p=>index.find(r=>r.path===p)).filter(x=>x);
  if(!q)items=items.filter(x=>!recent.includes(x));
  $('#results').innerHTML=(!q?`<div class="suggestions">${['Д1','Ц2','Орион','СКУД','Фотон-9','4,7 кОм','Питание','Смета','Речь 8'].map(x=>`<button class="chip" data-suggest="${x}">${x}</button>`).join('')}</div>`:'')+(!q&&recent.length?'<div class="overline">Недавно открывали</div>'+recent.map(x=>result(x)).join(''):'')+`<div class="overline">${!q?'Быстрый доступ':'Результаты поиска'}</div>`+(items.length?items.map((x,j)=>result(x,q&&j===0&&/^(qa|term)\//.test(x.path)?'priority':'')).join(''):empty('Ничего не найдено','Попробуйте «нагрузка на батарею», «слайд 8», «Ц4» или «с. 31».'));
@@ -253,6 +254,7 @@ function render(){
  closeModals();
  try{path=decodeURIComponent(location.hash.slice(1))||'home'}catch{path='home'}
  [section,arg]=path.split('/');
+ if(section==='questions'&&arg&&oralChoices.some(g=>g[1]===+arg))filters.questions=+arg;
  const n=Number(arg),valid=(a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
  if(section!=='talk')stopTime();
  const pages={home,files:filePage,talk:()=>talkPage(valid(1,11)?n:lastTalk()),practice:quizScreen,more,systems,sys:()=>system(valid(0,5)?n:0),rooms:()=>plan(),room:()=>plan(arg),schemes,scheme:()=>scheme(valid(0,5)?n:0),slides,slide:()=>slide(valid(1,11)?n:1),power:()=>power(valid(0,6)?n:0),budget:()=>budget(valid(0,5)?n:-1),questions:()=>filterPage('questions'),qa:()=>qa(valid(1,qaList.length)?n:1),terms:()=>filterPage('terms'),term:()=>term(valid(0,data.terms.length-1)?n:0),saved:savedScreen,page:()=>page(valid(1,50)?n:1),course};

@@ -34,7 +34,7 @@ function hintNav(n,active=''){
  return `<div class="aidNav">${Object.entries(hintTitles).filter(([k,v])=>k!=='why'||linkedScheme[n-1]!=null).map(([k,v])=>`<button data-aid="${k}" data-aidslide="${n}" class="${k===active?'active':''}">${v}</button>`).join('')}</div>`;
 }
 function quickQA(n){
- const prompt=[...data.slides[n-1].quick];
+ const prompt=[...(oralQuick[n]||[]).map(id=>qaList[id-1].slice(0,2)),...data.slides[n-1].quick];
  if(n===8)prompt.push(['Почему на схеме 0,65 А на блок, а в дежурстве 0,4 А?', 'Для часа тревоги я заложил по 0,25 А запаса на каждый блок. Поэтому 0,4 + 0,25 = 0,65 А, а общая прибавка составляет 0,5 А.']);
  return prompt.map(([q,a])=>`<div class="aidAnswer"><b>${esc(q)}</b><p>${esc(a)}</p></div>`).join('');
 }
@@ -62,7 +62,7 @@ function openAid(n,key){
   body=`<div class="devices">${deviceNotes[m].map((d,j)=>deviceCard(m,j)).join('')}</div>`;
  }else{
   h='Если спросят на защите';
-  body=quickQA(n)+`<div class="aidAnswer"><b>Датчики и обозначения</b>${defButton([26,27,28,29,exactIndex('Группа шлейфов'),115])}</div>`;
+  body=(oralQuick[n]?'<div class="oralLinks">'+oralQuick[n].map(id=>'<a href="#qa/'+id+'">'+esc(qaList[id-1][0])+'</a>').join('')+'</div>':'')+quickQA(n)+`<div class="aidAnswer"><b>Датчики и обозначения</b>${defButton([26,27,28,29,exactIndex('Группа шлейфов'),115])}</div>`;
  }
  dlg.innerHTML=`<div class="aidHead"><div class="between"><div class="overline">Слайд ${n} из 11</div><button class="act" data-dismiss>К речи ${ico('close',18)}</button></div>${hintNav(n,key)}</div><section class="aidBody"><h2>${h}</h2>${body}</section>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
@@ -84,3 +84,14 @@ for(const [i,n] of linkedScheme.entries()){
  const refsLinked=mapSlides[i][2];if(!refsLinked.includes(n))refsLinked.unshift(n);
 }
 
+
+Object.assign(data.slides[5],{
+ cue:'Покажите оба входа на этаж и объясните выбор дверей с контролем доступа.',
+ speech:[
+ 'Я защищаю один офисный этаж. Входы с обеих лестниц уже контролируются по карте. Посетителей встречает и сопровождает сотрудник. В задании нет требования пропускать людей строго по одному. Поэтому я не предусмотрел отдельную проходную с турникетами.',
+ 'К1 управляет дверью Д1 у основной лестницы и Д2 на посту охраны. К2 отвечает за запасной вход Д3 и щитовую Д4. Это два контроллера С2000-2.',
+ 'Считыватель передаёт код карты контроллеру. Тот сверяет права и расписание, при разрешении снимает питание с замка и по контакту проверяет закрытие двери. Выход по кнопке. Пульт С2000М на посту собирает события.'
+ ]
+});
+mapSlides[5][0]='Вход на этаж с обеих лестниц по карте. Гостей сопровождают. Отдельная проходная с турникетами для этого режима не требуется.';
+if(!mapSlides[5][1].some(v=>v[0]===6))mapSlides[5][1].push([6,'Посетители и пост охраны']);

@@ -13,14 +13,14 @@ function studyStrip(){
 const resources=[
  ['Презентация','11 слайдов, крупные схемы и заметки к выступлению.','slides','slides','Презентация','pptx','pdf'],
  ['Речь по слайдам','Текст выступления, подсказки для показа и страницы работы.','mic','talk','Речь_по_слайдам','docx','pdf'],
- ['Вопросы и ответы','48 возможных вопросов к защите с привязкой к слайдам.','questions','answers','Вопросы_и_ответы','docx','pdf'],
+ ['Вопросы и ответы','48 вопросов в файлах. Ещё 32 с разбором плана доступны в разделе «Вопросы» на сайте.','questions','answers','Вопросы_и_ответы','docx','pdf'],
  ['Для телефона','Речь на 11 слайдов, чтение единиц, подсказки и 48 вопросов. Открывается без интернета после скачивания.','book','speech','Защита_для_телефона','pdf'],
  ['Курсовая работа','Полная версия с титульным листом, заданием и шестью схемами. 50 страниц.','file','course','Курсовая','docx','pdf'],
  ['Страницы для замены','Только листы 1, 5, 6, 7 и 41. Сохранены исходная нумерация, рамки и сноски.','repeat','changes','Листы_1_5-7_41','docx','pdf']
 ];
 function downloads(r){
  const [title,desc,icon,stem,fn,...exts]=r;
- return `<article class="panel pad filecard"><div class="flex">${pict(icon)}<h2>${title}</h2></div><p>${desc}</p><div class="actions">${exts.map(ext=>`<a class="btn" aria-label="${title} · Скачать ${ext.toUpperCase()}" href="${stem}.${ext}?v=7" download="Носов_19_${fn}.${ext}">${ico('download',17)}${ext.toUpperCase()}</a>`).join('')}<a class="act" href="${stem}.pdf?v=7" target="_blank" rel="noopener">Открыть PDF ${ico('right',15)}</a></div></article>`;
+ return `<article class="panel pad filecard"><div class="flex">${pict(icon)}<h2>${title}</h2></div><p>${desc}</p><div class="actions">${exts.map(ext=>`<a class="btn" aria-label="${title} · Скачать ${ext.toUpperCase()}" href="${stem}.${ext}?v=9" download="Носов_19_${fn}.${ext}">${ico('download',17)}${ext.toUpperCase()}</a>`).join('')}<a class="act" href="${stem}.pdf?v=9" target="_blank" rel="noopener">Открыть PDF ${ico('right',15)}</a></div></article>`;
 }
 function filePage(){
  return head('Файлы к защите','ООО «Северный чертёж» · Носов Александр Александрович · 4-МД-7 · Вариант 19')+
@@ -72,6 +72,7 @@ const answerMarks=get('marks',{});
 const qNumbers=qaList.map((_,i)=>i+1);
 const quizModes=[
  ['focus','Главное',[46,47,48,41,42,43,44,45,38,22]],
+ ['new','Датчики, проёмы и СКУД',qNumbers.filter(n=>n>48)],
  ['power','Питание',qNumbers.filter(n=>[8,9].includes(qaList[n-1][3]))],
  ['systems','Системы',qNumbers.filter(n=>[3,4,5,6,7].includes(qaList[n-1][3]))],
  ['all','Все вопросы',qNumbers],
@@ -99,7 +100,7 @@ function quizScreen(){
   <div class="between"><span class="overline">Вопрос ${n} · Слайд ${sl}</span>${bookmark('qa/'+n)}</div>
   <h2 class="quizQ">${q}</h2>
   ${!quiz.open?'<button class="btn primary reveal" data-quiz="show">Показать ответ</button>':
-  `<div class="note green answerCard">${a}</div><div class="quizActions"><button class="btn" data-quiz="repeat">${ico('repeat',16)}Повторить</button><button class="btn primary" data-quiz="know">${ico('check',18)}Знаю</button></div>
+  `<div class="note green answerCard">${a}${oralEvidence(n)}</div><div class="quizActions"><button class="btn" data-quiz="repeat">${ico('repeat',16)}Повторить</button><button class="btn primary" data-quiz="know">${ico('check',18)}Знаю</button></div>
   <div class="refs"><button class="ev" data-photo="slides/${sl}">${ico('slides',16)}Слайд ${sl}</button>${pp.map(p=>ref(p)).join('')}</div>`}</article>`;
  }
  return `<div class="reading">${head('Тренировка','Возможные вопросы Морозова С. К.',btn('questions','Все ответы','book'))}<div class="stack" id="quizMain">${out}</div></div>`;
