@@ -68,3 +68,9 @@
 @media(min-width:890px){.speechBlock:has(.speechPreview){display:flow-root}.speechBlock .speechPreview{width:44%;float:right;margin:0 0 10px 20px}.speechBlock .speechMath{clear:both}.speechBlock .previewTabs button{padding:4px 7px}}
 @media(max-width:500px){.speechPreview{margin:8px auto 12px}.previewTabs button{padding:5px 8px;flex-grow:1}.speechBlock .pieceCaption{padding:8px 10px}.talkWrap>.panel h1:has(+.speechPreview){margin-bottom:8px}.talkWrap:has(.specificSpeech) .talkNav{position:static}}
 @media(max-width:367px){.previewTabs button{padding:4px 5px}}
+
+.compactSpeech.textOnly :is(.speechPreview,.speechMath,.refs,.speechTip span,.speechTip [data-oral]){display:none}
+.compactSpeech.textOnly .speechBlock{scroll-margin-top:155px}
+.speechTip [data-read14]{min-height:38px}
+#spoken .aid14{gap:7px;flex-wrap:wrap;margin-top:12px}
+#spoken .aid14 .ev{white-space:normal;text-align:left;line-height:1.35;max-width:100%;min-height:38px}

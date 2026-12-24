@@ -132,7 +132,7 @@ function savedScreen(){
  return head('Избранное','Сохранённые в этом браузере материалы.')+(rows.length?`<div class="panel" style="padding:8px">${rows.map(r=>`<div class="between">${result(r)}${bookmark(r.path)}</div>`).join('')}</div>`:empty('Пока нет закладок','Нажмите на значок закладки рядом со слайдом, вопросом или термином.'))
 }
 const filters={terms:0,questions:0};
-const questionGroup=n=>lineQuestions.includes(n)?'Тип сигнализации':titleGroup[Math.floor((n-1)/8)];
+const questionGroup=n=>n===98?'Охранная сигнализация':n===97?'Запасной выход':n>=91?([91,92,95].includes(n)?"Сетевой контроллер":"Пункт 4 и доступ"):lineQuestions.includes(n)?'Тип сигнализации':titleGroup[Math.floor((n-1)/8)];
 function filterPage(kind){
  const t=kind==='terms', f=filters[kind];
  let groups=t?['Все',...new Set(data.terms.map(v=>v.cat))].map((x,i)=>[x,i]):oralChoices;
@@ -143,6 +143,7 @@ function collection(){
  const t=section==='terms',f=filters[section],q=$('#local').value.trim(),group=t?[...new Set(data.terms.map(v=>v.cat))][f-1]:'';
  let entries=(q?findHits(!t&&/^\d+$/.test(q)&&!oralSearch(q).length?'вопрос '+q:q,index.length):index).filter(x=>x.path.startsWith(t?'term/':'qa/')).map(x=>+x.path.split('/')[1]);
  entries=entries.filter(i=>!f||(t?data.terms[i].cat===group:oralSelect(i,f)));
+ if(!q&&!t&&f===13)entries=[...assignmentQuestions];
  if(!q&&!t&&f===12)entries=[...lineQuestions];
  if(!q&&!t&&!f)entries=[...new Set([...oralFirst,...entries.slice(48),...entries])];
  
