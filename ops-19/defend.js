@@ -13,7 +13,7 @@ function studyStrip(){
 const resources=[
  ['Презентация','11 слайдов, крупные схемы и заметки к выступлению.','slides','slides','Презентация','pptx','pdf'],
  ['Речь по слайдам','Текст выступления, подсказки для показа и страницы работы.','mic','talk','Речь_по_слайдам','docx','pdf'],
- ['Вопросы и ответы','48 вопросов в файлах. Ещё 32 с разбором плана доступны в разделе «Вопросы» на сайте.','questions','answers','Вопросы_и_ответы','docx','pdf'],
+ ['Вопросы и ответы','48 вопросов в файлах. Ещё 36 с разбором проекта доступны в разделе «Вопросы» на сайте.','questions','answers','Вопросы_и_ответы','docx','pdf'],
  ['Для телефона','Речь на 11 слайдов, чтение единиц, подсказки и 48 вопросов. Открывается без интернета после скачивания.','book','speech','Защита_для_телефона','pdf'],
  ['Курсовая работа','Полная версия с титульным листом, заданием и шестью схемами. 50 страниц.','file','course','Курсовая','docx','pdf'],
  ['Страницы для замены','Только листы 1, 5, 6, 7 и 41. Сохранены исходная нумерация, рамки и сноски.','repeat','changes','Листы_1_5-7_41','docx','pdf']
@@ -50,7 +50,7 @@ function talkPage(n){
  const refsArr=mapSlides[n-1][1];
  set('talkPos',n);
  return `<section class="talkWrap">
- <div class="between"><a class="act" href="#slide/${n}">${ico('left',16)}К слайду</a><a href="#files" class="act">${ico('download',17)}Файлы</a></div>
+ <div class="between"><a class="act" href="#slide/${n}">${ico('left',16)}К слайду</a><a class="act" href="#talk/short">Речь на 2–3 минуты</a><a href="#files" class="act">${ico('download',17)}Файлы</a></div>
  <div class="talkNav"><div class="meter" aria-label="Слайды">${data.slides.map((s,i)=>`<a class="${i+1===n?'current':''}" ${i+1===n?'aria-current="step"':''} aria-label="Перейти к слайду ${i+1}" href="#talk/${i+1}">${i+1}</a>`).join('')}</div>
  <div class="between"><div id="clockcontrols"></div><div class="flex zoomfont"><button type="button" class="icoBtn" data-size="-2" aria-label="Уменьшить шрифт">А−</button><button type="button" class="icoBtn" data-size="2" aria-label="Увеличить шрифт">А+</button></div></div>${hintNav(n)}</div>
  <article class="panel pad">
@@ -134,7 +134,7 @@ document.addEventListener('click',e=>{
   $('#talkResult').innerHTML=`<div class="note green"><strong>${timebank?'Время выступления '+t:'Все 11 слайдов пройдены'}</strong><div class="flex">${btn('practice','К вопросам','training')}<button class="btn" data-begin>Сначала</button></div></div>`;
   $('#talkResult').scrollIntoView({block:'nearest'});
  }
- if(d.begin!==undefined){stopTime();timebank=0;location.hash='talk/1'}
+ if(d.begin!==undefined){stopTime();timebank=0;if(!arg||arg==='short'){clockControls();$('#talkResult').innerHTML='';window.scrollTo(0,0)}else location.hash='talk/1'}
  if(d.size){
   let newSize=Math.min(32,Math.max(16,Number(get('talkSize',20))+Number(d.size)));
   set('talkSize',newSize);$('#spoken').style.fontSize=newSize+'px';notify('Размер текста '+newSize+' px')
@@ -142,7 +142,7 @@ document.addEventListener('click',e=>{
  if(d.suggest){$('#query').value=d.suggest;searchItems();$('#query').focus()}
 });
 document.addEventListener('keydown',e=>{
- if(section!=='talk'||e.target.matches('input,select,textarea')||document.querySelector('dialog[open]'))return;
+ if(section!=='talk'||!arg||arg==='short'||e.target.matches('input,select,textarea')||document.querySelector('dialog[open]'))return;
  const n=lastTalk();if(e.key==='ArrowRight'&&n<11)location.hash='talk/'+(n+1);
  if(e.key==='ArrowLeft'&&n>1)location.hash='talk/'+(n-1);
 });

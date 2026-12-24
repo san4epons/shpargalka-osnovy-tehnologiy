@@ -77,7 +77,8 @@ data.pages.forEach((t,i)=>add('С. '+(i+1)+'. '+pnames[i],t.replace(/^\d+ /,''),
 add('Сколько потребляет весь комплекс и на сколько хватает батарей?', '25 часов 36 минут. Нагрузка по шести ветвям приведена в таблице 25 на с. 35. Оценка суммарной мощности от аккумуляторов в дежурстве около 173,6 Вт.', 'потребление автономность сколько автономного питания работает батарея мощность в ваттах общий ток', 'power','Питание','battery');
 add('Какие страницы изменились?', 'С. 1, 5, 6, 7 и 41. Офис ООО «Северный чертёж». Пять страниц для печати в одном PDF.', 'измененные переделанные распечатать печать замена листов', 'course','Курсовая','file');
 add('Скачать материалы к защите','Курсовая, слайды, речь, ответы, пять листов для печати и памятка для телефона.','скачать документы файлы pdf пдф ворд word docx pptx презентация power point распечатать для телефона','files','Файлы','download');
-add('Речь по слайдам','Текст выступления, секундомер и регулируемый размер шрифта.','таймер секундомер выступление репетиция текст слайдов говорить','talk','Речь','mic');
+add('Речь на 2–3 минуты','От плана офиса к шести схемам и расчёту питания. Синие слова открывают подсказки.','таймер секундомер выступление репетиция короткая речь быстро рассказ 2 3 минуты по схемам','talk','Речь','mic');
+add('Речь по слайдам','Текст выступления, секундомер и регулируемый размер шрифта.','таймер секундомер выступление репетиция текст слайдов говорить','talk/1','Речь','mic');
 add('Тренировка ответов','Проверьте себя по всем вопросам. Отмеченные вопросы можно пройти ещё раз.','проверка себя тест экзамен тренажер выучить карточки','practice','Вопросы','training');
 registerDevices();
 makeSearchIndex(index);
@@ -94,7 +95,7 @@ function findHits(q,limit=55){
   [/время.*ибп|уменьшится заряд|100 ?вт/,['qa/37','power/6','page/34']],
   [/^пожарко$|^пожрка$|^пажарка$|^пажарная/,['qa/47','sys/1','scheme/1']],
   [/скачат|файлы|pptx|docx|^пдф|^pdf|ворд|для телефона/,['files','course']],
-  [/^речь|репетиц|таймер|секундомер/,['talk','files']],
+  [/^речь|репетиц|таймер|секундомер|кратк.*реч|коротк.*реч/,['talk','talk/1','files']],
   [/^тренир|проверить себя|тренажер/,['practice']],
   [/общая стоимость|сколько стои|цена проекта|во сколько обош/,['budget','slide/10','qa/38']],
   [/^щитова|^д4$|^ц4$|^о2[.,]18$|^пс2[.,]0?8$/,['room/Ц4','qa/18','slide/4']],
@@ -156,7 +157,7 @@ function collection(){
 function qa(n){
  const [title,a,pp,sl,pw]=qaList[n-1];
  return `<div class="reading">${crumb('questions','Вопросы к защите')}<div class="stack">${pager('qa',qaList.map((o,i)=>'Вопрос '+(i+1)+' · '+titleGroup[Math.floor(i/8)]),n,1)}
- <article class="panel pad copy"><h1 style="font-size:clamp(1.38rem,3vw,1.9rem);margin-bottom:18px">${title}</h1>${note(optionalDesign(n)?'Дополнение к защите':'Ответ на защите',a,'green')}${oralEvidence(n)}${oralHelp(n)}<div class="sectionHead" style="margin-top:22px"><h3>${optionalDesign(n)?"Исходные данные в курсовой":"В курсовой"}</h3></div>${refs(pp.map(p=>[p,pnames[p-1]]),pw!==null?'p'+pw:'t'+sl)}
+ <article class="panel pad copy"><h1 style="font-size:clamp(1.38rem,3vw,1.9rem);margin-bottom:18px">${title}</h1>${note(optionalDesign(n)?'Дополнение к защите':'Ответ на защите',a,'green')}${n===83?batteryOverview():""}${oralEvidence(n)}${oralHelp(n)}<div class="sectionHead" style="margin-top:22px"><h3>${optionalDesign(n)?"Исходные данные в курсовой":"В курсовой"}</h3></div>${refs(pp.map(p=>[p,pnames[p-1]]),pw!==null?'p'+pw:'t'+sl)}
  <div class="refs">${pageLinks(sl)}${pw!==null?btn('power/'+pw,'Как посчитано','battery'):n===18?btn('room/Ц4','Щитовая','rooms'):n===46||n===48||sl===2?btn('rooms','План этажа','rooms'):n===47?btn('sys/1','Вид пожарной системы','fire'):n===38||n===39?btn('budget','Смета','wallet'):''}${mapSlides[sl-1][2].map(j=>btn('scheme/'+j,'Схема '+data.schemes[j].letter)).join('')}</div></article>
  ${n===41?`<div class="panel pad">${steps(powerData[1][3])}</div>`:''}</div></div>`
 }
@@ -257,7 +258,7 @@ function render(){
  if(section==='questions'&&arg&&oralChoices.some(g=>g[1]===+arg))filters.questions=+arg;
  const n=Number(arg),valid=(a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
  if(section!=='talk')stopTime();
- const pages={home,files:filePage,talk:()=>talkPage(valid(1,11)?n:lastTalk()),practice:quizScreen,more,systems,sys:()=>system(valid(0,5)?n:0),rooms:()=>plan(),room:()=>plan(arg),schemes,scheme:()=>scheme(valid(0,5)?n:0),slides,slide:()=>slide(valid(1,11)?n:1),power:()=>power(valid(0,6)?n:0),budget:()=>budget(valid(0,5)?n:-1),questions:()=>filterPage('questions'),qa:()=>qa(valid(1,qaList.length)?n:1),terms:()=>filterPage('terms'),term:()=>term(valid(0,data.terms.length-1)?n:0),saved:savedScreen,page:()=>page(valid(1,50)?n:1),course};
+ const pages={home,files:filePage,talk:()=>!arg||arg==='short'?compactSpeech():talkPage(valid(1,11)?n:lastTalk()),practice:quizScreen,more,systems,sys:()=>system(valid(0,5)?n:0),rooms:()=>plan(),room:()=>plan(arg),schemes,scheme:()=>scheme(valid(0,5)?n:0),slides,slide:()=>slide(valid(1,11)?n:1),power:()=>power(valid(0,6)?n:0),budget:()=>budget(valid(0,5)?n:-1),questions:()=>filterPage('questions'),qa:()=>qa(valid(1,qaList.length)?n:1),terms:()=>filterPage('terms'),term:()=>term(valid(0,data.terms.length-1)?n:0),saved:savedScreen,page:()=>page(valid(1,50)?n:1),course};
  if(!Object.hasOwn(pages,section))section='home';
  shell();$('#main').innerHTML=pages[section]();
  document.title=($('#main h1')?.textContent||'Защита курсовой')+' · Вариант 19';
