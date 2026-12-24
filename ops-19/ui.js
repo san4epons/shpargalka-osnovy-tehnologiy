@@ -132,7 +132,7 @@ function savedScreen(){
  return head('Избранное','Сохранённые в этом браузере материалы.')+(rows.length?`<div class="panel" style="padding:8px">${rows.map(r=>`<div class="between">${result(r)}${bookmark(r.path)}</div>`).join('')}</div>`:empty('Пока нет закладок','Нажмите на значок закладки рядом со слайдом, вопросом или термином.'))
 }
 const filters={terms:0,questions:0};
-const questionGroup=n=>n===98?'Охранная сигнализация':n===97?'Запасной выход':n>=91?([91,92,95].includes(n)?"Сетевой контроллер":"Пункт 4 и доступ"):lineQuestions.includes(n)?'Тип сигнализации':titleGroup[Math.floor((n-1)/8)];
+const questionGroup=n=>n===99?'Резервное питание':n===98?'Охранная сигнализация':n===97?'Запасной выход':n>=91?([91,92,95].includes(n)?"Сетевой контроллер":"Пункт 4 и доступ"):lineQuestions.includes(n)?'Тип сигнализации':titleGroup[Math.floor((n-1)/8)];
 function filterPage(kind){
  const t=kind==='terms', f=filters[kind];
  let groups=t?['Все',...new Set(data.terms.map(v=>v.cat))].map((x,i)=>[x,i]):oralChoices;
