@@ -62,7 +62,7 @@ function inlineGlossary(root){
  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[];
  while(walk.nextNode()){
   const el=walk.currentNode.parentElement;
-  if(el.closest('a,button,summary,h1,h2,h3,select,.aperture,.result,.roomKey,.equation,.roomAbbr,script,style,.ledger,.compactSpeech'))continue;
+  if(el.closest('a,button,summary,h1,h2,h3,select,.aperture,.result,.roomKey,.equation,.roomAbbr,script,style,.ledger,.compactSpeech,.specificSpeech'))continue;
   if(el.closest('p,.direction,.flow,.note,.copy,.roomrow,.quizAnswer,.hint,.step,.tech'))nodes.push(walk.currentNode);
  }
  for(const node of nodes){

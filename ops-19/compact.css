@@ -50,3 +50,21 @@
 .speechMath button+button{border-top:1px solid var(--line)}
 .speechMath span{display:block;color:var(--sub);font-size:.88rem;margin-bottom:3px}
 .speechMath b{font-size:1rem;font-variant-numeric:tabular-nums;display:block;line-height:1.55}
+.specificSpeech{--speak:#1a52c3;--dash:#9cb7ed}
+.dark .specificSpeech{--speak:#9fbcff;--dash:#6889db}
+.specificSpeech .oralTerm{cursor:pointer;touch-action:manipulation;color:var(--speak);text-decoration:underline dotted var(--dash);text-underline-offset:.18em}
+.specificSpeech .oralTerm:focus-visible{outline:2px solid var(--primary)}
+.speechPreview{display:block;width:100%;margin:12px auto 16px;max-width:486px;font-size:1rem}
+.previewTabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 7px}
+.previewTabs button{border:1px solid var(--line);border-radius:8px;min-height:35px;font-size:.88rem;color:var(--sub);padding:4px 10px;line-height:1.28}
+.previewTabs button[aria-pressed=true]{color:var(--primary);background:var(--hint);border-color:var(--primary);font-weight:600}
+.showPiece{background:var(--hover);display:block;text-align:left;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:12px}
+.pieceFrame{display:block;position:relative;overflow:hidden;background:#fff;width:100%}
+.pieceFrame img{position:absolute;max-width:none;pointer-events:none;user-select:none}
+.pieceRing{position:absolute;border-radius:4px;box-shadow:0 0 0 2.5px #ef9204,0 0 0 4px #ffecbf99;background:#ffbc0030;pointer-events:none}
+.pieceCaption{border-top:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.91rem;line-height:1.43;padding:9px 12px}
+.pieceCaption svg{color:var(--primary)}
+.talkWrap .speechPreview+button.act{font-size:.875rem}
+@media(min-width:890px){.speechBlock:has(.speechPreview){display:flow-root}.speechBlock .speechPreview{width:44%;float:right;margin:0 0 10px 20px}.speechBlock .speechMath{clear:both}.speechBlock .previewTabs button{padding:4px 7px}}
+@media(max-width:500px){.speechPreview{margin:8px auto 12px}.previewTabs button{padding:5px 8px;flex-grow:1}.speechBlock .pieceCaption{padding:8px 10px}.talkWrap>.panel h1:has(+.speechPreview){margin-bottom:8px}.talkWrap:has(.specificSpeech) .talkNav{position:static}}
+@media(max-width:367px){.previewTabs button{padding:4px 5px}}
